@@ -2,7 +2,7 @@ import dayjs from "dayjs";
 import { StatusIndicator } from "~/components/status-indicator";
 import { useHumanReadableDateTime } from "~/helpers/date-helpers";
 import type { LoaderData } from "~/routes/_index";
-import { BranchActions } from "~/routes/repositories.$id.branches._index";
+import { BranchActions } from "~/routes/branches";
 
 interface BranchPreviewsProps {
   branches: LoaderData["branches"];

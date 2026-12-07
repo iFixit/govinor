@@ -10,7 +10,6 @@ import { Fragment } from "react";
 import invariant from "tiny-invariant";
 import { isProtectedBranch } from "~/helpers/branch-helpers";
 import { MessageType } from "~/components/global-notification";
-import { branchesPath } from "~/helpers/path-helpers";
 import { classNames } from "~/helpers/ui-helpers";
 import { DeleteDeploymentJob } from "~/jobs/delete-deployment-job.server";
 import { PushJob } from "~/jobs/push-job.server";
@@ -108,15 +107,15 @@ function getErrorMessage(error: unknown): string {
   return "unknown error";
 }
 
+// The menu posts here, not under /repositories/:id, because a branch can
+// have no repository and both jobs need only its name.
+const branchActionsPath = "/branches";
+
 interface BranchActionsProps {
-  branch: Pick<BranchItem, "name" | "repository">;
+  branch: Pick<BranchItem, "name">;
 }
 
 export function BranchActions({ branch }: BranchActionsProps) {
-  const { repository } = branch;
-  if (repository == null) {
-    return null;
-  }
   return (
     <Menu as="div" className="relative flex-none">
       <Menu.Button className="-m-2.5 block rounded p-2.5 text-gray-500 hover:text-gray-50 hover:bg-gray-500/10">
@@ -136,7 +135,7 @@ export function BranchActions({ branch }: BranchActionsProps) {
           <Menu.Item>
             {({ active }) => (
               <Form
-                action={branchesPath(repository)}
+                action={branchActionsPath}
                 method="POST"
                 reloadDocument
                 className={classNames(
@@ -163,7 +162,7 @@ export function BranchActions({ branch }: BranchActionsProps) {
           <Menu.Item>
             {({ active }) => (
               <Form
-                action={branchesPath(repository)}
+                action={branchActionsPath}
                 method="POST"
                 reloadDocument
                 onSubmit={(e) => {
